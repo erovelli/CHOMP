@@ -36,7 +36,7 @@ jobs:
 
       - name: Build
         env:
-          BASE_PATH: /CHOMP/
+          BASE_PATH: /
           VITE_PROTOMAPS_API_KEY: ${{ secrets.VITE_PROTOMAPS_API_KEY }}
         run: npm run build
 
@@ -71,7 +71,7 @@ jobs:
 
     environment:
       name: github-pages
-      url: https://erovel.li/CHOMP/
+      url: https://chomp.erovel.li/
 
     steps:
       - name: Deploy

@@ -8,7 +8,7 @@ A full-stack data visualization project that transforms ~60 GB of raw HHS Open D
 
 [**→ Open the Harvard production site**](https://chomp.share.library.harvard.edu/)
 
-[Test changes on the GitHub Pages staging site](https://erovel.li/CHOMP/)
+[Test changes on the GitHub Pages staging site](https://chomp.erovel.li/)
 
 [![CI](https://github.com/erovelli/CHOMP/actions/workflows/ci.yml/badge.svg)](https://github.com/erovelli/CHOMP/actions/workflows/ci.yml)
 [![Production deploy](https://github.com/erovelli/CHOMP/actions/workflows/deploy-share.yml/badge.svg)](https://github.com/erovelli/CHOMP/actions/workflows/deploy-share.yml)
@@ -106,7 +106,7 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the long-form write-up, i
 | **State**       | [Zustand](https://zustand-demo.pmnd.rs/)            | Single small store with selector-hooks; avoids the provider-tree churn a Context-based solution would introduce in a map app that re-renders on every hover event.                                                      |
 | **Data shape**  | NDJSON of `{ key: records[] }` objects              | Streamable, append-only, gzips well. The browser consumes all four files through a single `fetchNDJSON` helper.                                                                                                         |
 | **Pipeline**    | Python + DuckDB                                     | Python runs the HHS×NPPES merge (`merge_hhs_nppes.py`) and the geocoded-CSV join (`join_geocoded.py`); `build_aggregates.py` runs DuckDB over the merged CSV and writes the six NDJSON files. No database to provision. |
-| **Hosting**     | Harvard SHARE (production) + GitHub Pages (staging) | The same static bundle is deployed at the domain root in production and under `/CHOMP/` in staging. The site is ~6 MB gzipped including both PMTiles archives.                                                          |
+| **Hosting**     | Harvard SHARE (production) + GitHub Pages (staging) | The same static bundle is served from the domain root in both production and staging. The site is ~6 MB gzipped including both PMTiles archives.                                                                        |
 
 ## Engineering highlights
 
@@ -138,7 +138,7 @@ echo "VITE_PROTOMAPS_API_KEY=your_key_here" > .env.local
 npm run dev
 ```
 
-Open http://localhost:5173/CHOMP/ (note the base path — configured to match the staging site).
+Open http://localhost:5173/.
 
 ### Scripts
 
@@ -199,7 +199,7 @@ No database to provision.
 Every push to `main` deploys the same source to two static environments:
 
 - **Production:** Harvard SHARE at <https://chomp.share.library.harvard.edu/> via [`.github/workflows/deploy-share.yml`](.github/workflows/deploy-share.yml), built with `BASE_PATH=/`.
-- **Staging/test:** GitHub Pages at <https://erovel.li/CHOMP/> via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), built with `BASE_PATH=/CHOMP/`.
+- **Staging/test:** GitHub Pages at <https://chomp.erovel.li/> via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), built with `BASE_PATH=/` (the default).
 
 Both workflows support manual dispatch from GitHub Actions. The local `gh-pages` command is a staging-only fallback:
 
