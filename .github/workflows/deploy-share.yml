@@ -25,10 +25,10 @@
 #     hand-installed gzip-rewrite and pmtiles rules. It is excluded from the rsync and
 #     must never be overwritten from the repo.
 #
-#   * BASE_PATH is "/" here (domain root) and "/CHOMP/" for the GitHub Pages
-#     staging site, which is also the vite.config.ts fallback. A plain `npm run build` here
-#     silently produces a Pages-based site where every asset 404s, so the build is
-#     asserted below rather than trusted.
+#   * BASE_PATH is "/" (domain root) here and for the GitHub Pages staging site
+#     (chomp.erovel.li); "/" is also the vite.config.ts fallback. The build is still
+#     asserted below rather than trusted, so a stray subpath base would fail the
+#     deploy instead of shipping a site where every asset 404s.
 name: Deploy production to Harvard SHARE
 
 on:
@@ -87,8 +87,9 @@ jobs:
             exit 1
           fi
 
-          # A staging-path leak emits "/CHOMP/" in fetch URLs, pmtiles:// URLs, or
-          # modulepreload prefixes. Those URLs would 404 at the production domain root.
+          # Regression guard for the retired "/CHOMP/" staging subpath: a leak would emit
+          # it in fetch URLs, pmtiles:// URLs, or modulepreload prefixes. Those URLs
+          # would 404 at the production domain root.
           if grep -rq '/CHOMP/' dist/assets/; then
             echo "::error::Staging base path leaked into dist/assets/ — every asset would 404 in production."
             grep -rl '/CHOMP/' dist/assets/ || true

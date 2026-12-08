@@ -20,7 +20,7 @@ This shape is familiar and flexible. It is also:
 
 ## Decision
 
-Ship the site as a **static bundle**. All data aggregations happen offline at build time (Python + DuckDB), are exported to NDJSON + PMTiles + GeoJSON, and are served as static files. The Harvard SHARE host serves production at <https://chomp.share.library.harvard.edu/>; GitHub Pages serves staging at <https://erovel.li/CHOMP/>. No server-side rendering, no API, no auth, no database — at build time or runtime.
+Ship the site as a **static bundle**. All data aggregations happen offline at build time (Python + DuckDB), are exported to NDJSON + PMTiles + GeoJSON, and are served as static files. The Harvard SHARE host serves production at <https://chomp.share.library.harvard.edu/>; GitHub Pages serves staging at <https://chomp.erovel.li/>. No server-side rendering, no API, no auth, no database — at build time or runtime.
 
 > Earlier revisions of this ADR described a Postgres view chain as the build-time aggregator. That stack was retired once DuckDB became the authoritative aggregator (zero-setup, ~10s over the 23M-row CSV) and the SQL was never actually executed in any environment. The "no backend" decision below is unchanged; only the offline build tooling differs.
 

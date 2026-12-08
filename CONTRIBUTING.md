@@ -50,7 +50,7 @@ Small PRs are welcomed without a tracking issue. Anything that changes behavior,
 nvm use                   # Node 20.x (see .nvmrc)
 npm install
 cp .env.example .env.local # add VITE_PROTOMAPS_API_KEY if available
-npm run dev               # http://localhost:5173/CHOMP/
+npm run dev               # http://localhost:5173/
 ```
 
 Useful scripts:
